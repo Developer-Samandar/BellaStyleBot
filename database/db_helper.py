@@ -13,23 +13,68 @@ class DatabaseHelper:
             with open(self.db_file, 'r', encoding='utf-8') as f:
                 return json.load(f)
         
-        # Default data structure
+        # Standart ma'lumotlar tuzilmasi
         default_data = {
             "menu": {
                 "pizza": [
-                    {"id": 1, "name": "Margherita", "price": 12.00, "description": "Fresh tomatoes, mozzarella, basil"},
-                    {"id": 2, "name": "Pepperoni", "price": 14.00, "description": "Pepperoni, mozzarella, tomato sauce"},
-                    {"id": 3, "name": "Hawaiian", "price": 15.00, "description": "Ham, pineapple, mozzarella"}
+                    {
+                        "id": 1,
+                        "name": "Margherita",
+                        "price": 12.00,
+                        "description": "Yangi pomidor, mozzarella va rayhon",
+                    },
+                    {
+                        "id": 2,
+                        "name": "Pepperoni",
+                        "price": 14.00,
+                        "description": "Pepperoni kolbasa, mozzarella va pomidor sousi",
+                    },
+                    {
+                        "id": 3,
+                        "name": "Hawaiian",
+                        "price": 15.00,
+                        "description": "Vetchina, ananas va mozzarella",
+                    },
                 ],
                 "burgers": [
-                    {"id": 4, "name": "Classic Burger", "price": 10.00, "description": "Beef patty, lettuce, tomato, onion"},
-                    {"id": 5, "name": "Cheese Burger", "price": 11.00, "description": "Beef patty, cheese, lettuce, tomato"},
-                    {"id": 6, "name": "Veggie Burger", "price": 9.00, "description": "Plant-based patty, lettuce, tomato"}
+                    {
+                        "id": 4,
+                        "name": "Klassik burger",
+                        "price": 10.00,
+                        "description": "Mol go'shti kotleti, salat, pomidor va piyoz",
+                    },
+                    {
+                        "id": 5,
+                        "name": "Chizburger",
+                        "price": 11.00,
+                        "description": "Mol go'shti kotleti, pishloq, salat va pomidor",
+                    },
+                    {
+                        "id": 6,
+                        "name": "Sabzavotli burger",
+                        "price": 9.00,
+                        "description": "O'simlik asosidagi kotlet, salat va pomidor",
+                    },
                 ],
                 "drinks": [
-                    {"id": 7, "name": "Coca Cola", "price": 3.00, "description": "Classic soft drink"},
-                    {"id": 8, "name": "Coffee", "price": 4.00, "description": "Fresh brewed coffee"},
-                    {"id": 9, "name": "Orange Juice", "price": 5.00, "description": "Fresh squeezed orange juice"}
+                    {
+                        "id": 7,
+                        "name": "Coca Cola",
+                        "price": 3.00,
+                        "description": "Klassik gazli ichimlik",
+                    },
+                    {
+                        "id": 8,
+                        "name": "Qahva",
+                        "price": 4.00,
+                        "description": "Yangi damlangan qahva",
+                    },
+                    {
+                        "id": 9,
+                        "name": "Apelsin sharbati",
+                        "price": 5.00,
+                        "description": "Yangi siqilgan apelsin sharbati",
+                    },
                 ]
             },
             "orders": {},
@@ -39,7 +84,7 @@ class DatabaseHelper:
             }
         }
         
-        # Save default data
+        # Standart ma'lumotlarni saqlash
         self.save_data_dict(default_data)
         return default_data
     
@@ -47,7 +92,7 @@ class DatabaseHelper:
         self.save_data_dict(self.data)
     
     def save_data_dict(self, data: Dict[str, Any]):
-        # Create directory if it doesn't exist
+        # Agar katalog mavjud bo'lmasa, uni yaratish
         Path(self.db_file).parent.mkdir(parents=True, exist_ok=True)
         
         with open(self.db_file, 'w', encoding='utf-8') as f:
@@ -96,5 +141,5 @@ class DatabaseHelper:
             self.data["orders"][user_str] = {"items": {}, "total": 0}
             self.save_data()
 
-# Global database instance
+# Global ma'lumotlar bazasi obyektini yaratish
 db = DatabaseHelper()

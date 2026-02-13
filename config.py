@@ -2,27 +2,32 @@ import os
 from dataclasses import dataclass
 from dotenv import load_dotenv
 
-# Load environment variables
+# Muhit o'zgaruvchilarini yuklash
 load_dotenv()
+
 
 @dataclass
 class BotConfig:
+    """Bot konfiguratsiyasi uchun ma'lumotlar sinfi"""
+
     token: str
     admin_id: int
 
-# Get configuration from environment
+
 def get_config() -> BotConfig:
-    token = os.getenv('BOT_TOKEN')
+    """Konfiguratsiyani muhit o'zgaruvchilaridan olish"""
+    token = os.getenv("BOT_TOKEN")
     if not token:
-        raise ValueError("BOT_TOKEN not found in environment variables")
-    
-    admin_id = os.getenv('ADMIN_ID')
+        raise ValueError("BOT_TOKEN muhit o'zgaruvchilarida topilmadi")
+
+    admin_id = os.getenv("ADMIN_ID")
     if not admin_id:
-        raise ValueError("ADMIN_ID not found in environment variables")
-    
+        raise ValueError("ADMIN_ID muhit o'zgaruvchilarida topilmadi")
+
     return BotConfig(
         token=token,
-        admin_id=int(admin_id)
+        admin_id=int(admin_id),
     )
+
 
 config = get_config()

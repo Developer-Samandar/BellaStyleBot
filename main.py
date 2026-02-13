@@ -5,48 +5,49 @@ from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 
-# Import handlers
+# Handlerlarni import qilish
 from handlers.start import router as start_router
 from handlers.menu import router as menu_router
 from config import config
 
-# Configure logging
+# Loglashni sozlash
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
 )
 logger = logging.getLogger(__name__)
 
+
 async def main():
-    """Main function to start the bot"""
-    
-    # Initialize Bot instance with default bot properties
+    """Botni ishga tushiruvchi asosiy funksiya"""
+
+    # Bot obyektini dastlabki xususiyatlar bilan yaratish
     bot = Bot(
         token=config.token,
-        default=DefaultBotProperties(parse_mode=ParseMode.HTML)
+        default=DefaultBotProperties(parse_mode=ParseMode.HTML),
     )
-    
-    # Initialize Dispatcher
+
+    # Dispetcherni ishga tushirish
     dp = Dispatcher()
-    
-    # Register routers
+
+    # Routerlarni ro'yxatdan o'tkazish
     dp.include_router(start_router)
     dp.include_router(menu_router)
-    
-    # Start polling
-    logger.info("Starting bot...")
+
+    # Botni polling rejimida ishga tushirish
+    logger.info("Bot ishga tushirilmoqda...")
     try:
         await dp.start_polling(bot)
     except KeyboardInterrupt:
-        logger.info("Bot stopped by user")
+        logger.info("Bot foydalanuvchi tomonidan to'xtatildi")
     except Exception as e:
-        logger.error(f"Error occurred: {e}")
+        logger.error(f"Xatolik yuz berdi: {e}")
     finally:
         await bot.session.close()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
-        print("Bot stopped!")
-
+        print("Bot to'xtatildi!")
