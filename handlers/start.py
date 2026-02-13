@@ -1,22 +1,19 @@
-from aiogram import Router
-from aiogram.filters import CommandStart
-from aiogram.types import Message
+from telegram import Update
+from telegram.ext import ContextTypes
+from keyboards.main_keyboard import main_menu
 
-from keyboards.main_keyboard import get_main_keyboard
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
-# Create router instance
-router = Router()
+    text = (
+        "👋 Assalomu alaykum!\n\n"
+        "🏬 Magazin xush kelibsiz!\n\n"
+        "⏰ Ish vaqti: 8:30 dan 18:00 gacha\n\n"
+        "📸 Instagram: https://instagram.com/yangibozor_276\n"
+        "📢 Telegram: https://t.me/YANGIBOZOR276"
+    )
 
-@router.message(CommandStart())
-async def start_handler(message: Message):
-    """ /start buyrug'ini qayta ishlash"""
-    await message.answer(
-        f"👋 Salom, {message.from_user.full_name}!\n"
-        f"Restaurant botimizga xush kelibsiz!\n\n"
-        f"Men sizga quyidagilarda yordam bera olaman:\n"
-        f"🍽️ Menyudan taom tanlash\n"
-        f"📞 Bog'lanish ma'lumotlarini olish\n"
-        f"📍 Manzilimizni ko'rish\n"
-        f"⏰ Ish vaqtlarimiz bilan tanishish",
-        reply_markup=get_main_keyboard()
+    await update.message.reply_text(
+        text,
+        reply_markup=main_menu(),
+        disable_web_page_preview=True
     )

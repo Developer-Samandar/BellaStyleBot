@@ -1,53 +1,20 @@
-import asyncio
-import logging
-import sys
-from aiogram import Bot, Dispatcher
-from aiogram.client.default import DefaultBotProperties
-from aiogram.enums import ParseMode
+from telegram.ext import ApplicationBuilder, CommandHandler, CallbackQueryHandler
+from config import BOT_TOKEN
+from handlers.start import start
+from handlers.menu import handle_buttons
 
-# Handlerlarni import qilish
-from handlers.start import router as start_router
-from handlers.menu import router as menu_router
-from config import config
+def main():
+    app = ApplicationBuilder().token(BOT_TOKEN).build()
 
-# Loglashni sozlash
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-)
-logger = logging.getLogger(__name__)
+    # /start komandasi
+    app.add_handler(CommandHandler("start", start))
 
+    # Tugmalar (callback)
+    app.add_handler(CallbackQueryHandler(handle_buttons))
 
-async def main():
-    """Botni ishga tushiruvchi asosiy funksiya"""
+    print("BellaStyleBot ishga tushdi 🚀")
 
-    # Bot obyektini dastlabki xususiyatlar bilan yaratish
-    bot = Bot(
-        token=config.token,
-        default=DefaultBotProperties(parse_mode=ParseMode.HTML),
-    )
-
-    # Dispetcherni ishga tushirish
-    dp = Dispatcher()
-
-    # Routerlarni ro'yxatdan o'tkazish
-    dp.include_router(start_router)
-    dp.include_router(menu_router)
-
-    # Botni polling rejimida ishga tushirish
-    logger.info("Bot ishga tushirilmoqda...")
-    try:
-        await dp.start_polling(bot)
-    except KeyboardInterrupt:
-        logger.info("Bot foydalanuvchi tomonidan to'xtatildi")
-    except Exception as e:
-        logger.error(f"Xatolik yuz berdi: {e}")
-    finally:
-        await bot.session.close()
-
+    app.run_polling()
 
 if __name__ == "__main__":
-    try:
-        asyncio.run(main())
-    except KeyboardInterrupt:
-        print("Bot to'xtatildi!")
+    main()
